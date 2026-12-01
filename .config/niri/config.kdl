@@ -41,8 +41,9 @@ input {
     }
 
     touchpad {
-        accel-profile "flat"
-        accel-speed 1.0
+        // Matches GNOME (accel-profile 'default' = adaptive, speed 0.504)
+        accel-profile "adaptive"
+        accel-speed 0.504
         natural-scroll
         dwt
     }
@@ -256,6 +257,9 @@ include optional=true "dms/binds.kdl"
 include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
+
+// Override DMS: touchpad acceleration copied from GNOME (dms/input.kdl forces accel-speed 0.0)
+include optional=true "touchpad-gnome.kdl"
 
 // Override DMS: square window corners (placed after dms includes so it wins)
 window-rule {
