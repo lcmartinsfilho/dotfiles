@@ -1,0 +1,20 @@
+// Input settings aligned with GNOME (org.gnome.desktop.peripherals.*)
+// Included after dms/input.kdl so it wins. Each block here replaces the
+// whole matching section from DMS, so every option must be repeated.
+input {
+    // GNOME mouse: accel-profile 'default' (adaptive), speed 0.3, natural-scroll
+    mouse {
+        natural-scroll
+        accel-profile "adaptive"
+        accel-speed 0.3
+    }
+
+    // GNOME touchpad: accel-profile 'default' (adaptive), speed 0.504
+    touchpad {
+        tap
+        natural-scroll
+        dwt
+        accel-profile "adaptive"
+        accel-speed 0.504
+    }
+}

@@ -33,7 +33,7 @@ input {
         numlock
     }
 
-    // Same libinput adaptive profile as GNOME, with a bit more speed (0.0 felt slower).
+    // Same as GNOME (adaptive, 0.3); effective values live in input-gnome.kdl.
     mouse {
         accel-profile "adaptive"
         accel-speed 0.3
@@ -258,8 +258,8 @@ include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
 
-// Override DMS: touchpad acceleration copied from GNOME (dms/input.kdl forces accel-speed 0.0)
-include optional=true "touchpad-gnome.kdl"
+// Override DMS: mouse/touchpad aligned with GNOME (dms/input.kdl forces accel-speed 0.0)
+include optional=true "input-gnome.kdl"
 
 // Override DMS: square window corners (placed after dms includes so it wins)
 window-rule {
