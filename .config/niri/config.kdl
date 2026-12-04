@@ -266,5 +266,10 @@ window-rule {
     geometry-corner-radius 0
 }
 
+// Override DMS: Mod+Return opens kitty (ligatures), falling back to Alacritty; Mod+T stays on Alacritty
+binds {
+    Mod+Return hotkey-overlay-title="Open Terminal (kitty)" { spawn-sh "command -v kitty >/dev/null && exec kitty || exec alacritty"; }
+}
+
 // Match sway gaps (included last so it overrides dms/layout.kdl)
 include optional=true "sway-gaps.kdl"

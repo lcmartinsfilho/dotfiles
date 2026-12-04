@@ -14,7 +14,7 @@ os_install_base() {
 }
 
 os_install_gui() {
-  pm_try sway swaybg swayidle swaylock waybar wofi rofi alacritty \
+  pm_try sway swaybg swayidle swaylock waybar wofi rofi alacritty kitty \
     fonts-noto-mono fonts-font-awesome breeze-gtk-theme breeze-icon-theme breeze-cursor-theme
   warn "ptyxis (wofi's term=) has no apt package; install it with flatpak or edit .config/wofi/config"
   install_nerd_symbols_font

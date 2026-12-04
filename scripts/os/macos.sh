@@ -40,7 +40,7 @@ os_install_base() {
   log "Installing casks"
   # One at a time: a cask that is disabled upstream (alacritty) or whose app was installed outside brew
   # (iTerm.app) must not abort the rest; failures are listed at the end.
-  cask_try alacritty:Alacritty iterm2:iTerm font-symbols-only-nerd-font font-jetbrains-mono-nerd-font
+  cask_try alacritty:Alacritty kitty:kitty iterm2:iTerm font-symbols-only-nerd-font font-jetbrains-mono-nerd-font
 
   # Claude Code hooks call ~/.config/iterm2/cc-status (a link into iTerm.app).
   local cc=/Applications/iTerm.app/Contents/Resources/utilities/cc-status

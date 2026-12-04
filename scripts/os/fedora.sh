@@ -15,7 +15,7 @@ os_install_base() {
 }
 
 os_install_gui() {
-  pm_try sway swaybg swayidle swaylock waybar wofi rofi-wayland alacritty ptyxis \
+  pm_try sway swaybg swayidle swaylock waybar wofi rofi-wayland alacritty kitty ptyxis \
     google-noto-sans-mono-fonts fontawesome-fonts-all breeze-gtk breeze-icon-theme breeze-cursor-theme
   have rofi || pm_try rofi   # rofi-wayland was merged into rofi on newer Fedora
   install_nerd_symbols_font
@@ -28,7 +28,7 @@ os_install_gui() {
 # at login (its PAM lines use a "-" prefix, so a missing module fails silently) and Brave prompts for the password.
 os_install_niri() {
   pm_try niri xwayland-satellite xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring gnome-keyring-pam \
-    waybar wofi mako mate-polkit swaybg swayidle swaylock alacritty nautilus \
+    waybar wofi mako mate-polkit swaybg swayidle swaylock alacritty kitty nautilus \
     brightnessctl playerctl wl-clipboard grim slurp pipewire wireplumber pavucontrol
   install_nerd_symbols_font
   install_jetbrains_nerd_font

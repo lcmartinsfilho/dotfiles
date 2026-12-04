@@ -1,12 +1,12 @@
 # dotfiles
 
-Shell, sway/waybar/wofi, alacritty, tmux, htop, neovim (LazyVim) and Claude Code config.
+Shell, sway/waybar/wofi, alacritty, kitty, tmux, htop, neovim (LazyVim) and Claude Code config.
 
     git clone <repo> ~/dotfiles && ~/dotfiles/install.sh
 
 Install the tools the dotfiles depend on first (Fedora, Ubuntu/Debian, macOS and FreeBSD are
 detected automatically; `DRY_RUN=1` prints the commands without running them, `DOTFILES_OS=<os>`
-forces an OS; `--gui` also installs sway, waybar, wofi, rofi, alacritty and fonts):
+forces an OS; `--gui` also installs sway, waybar, wofi, rofi, alacritty, kitty and fonts):
 
     ./install-deps.sh [--gui]
 
@@ -59,6 +59,10 @@ those servers `mason = false`). `update.sh` syncs plugins and mason packages via
 Secrets live in untracked `~/.secrets` (sourced by `.zshrc`), e.g.:
 
     export GITHUB_PERSONAL_ACCESS_TOKEN=...
+
+kitty (font ligatures) mirrors the Alacritty settings in `.config/kitty/`; switch themes by editing the
+`include` line in `kitty.conf`. Under Niri, `Mod+Return` opens kitty (Alacritty if kitty is missing) and
+`Mod+T` opens Alacritty. To link only its config: `./install.sh kitty`.
 
 To install only the neovim config:
 
