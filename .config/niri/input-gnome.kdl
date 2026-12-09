@@ -17,4 +17,15 @@ input {
         accel-profile "adaptive"
         accel-speed 0.504
     }
+
+    // US (default) and US International with dead keys; both Shifts toggle.
+    // grp:shifts_toggle and numlock repeat the DMS and config.kdl settings.
+    keyboard {
+        xkb {
+            layout "us,us"
+            variant ",intl"
+            options "grp:shifts_toggle"
+        }
+        numlock
+    }
 }
