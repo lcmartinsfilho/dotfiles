@@ -126,7 +126,8 @@ export NVM_DIR="$HOME/.nvm"
 # nvm.sh prepends the active node; move it behind the system dirs (no shadowing of sudo, ssh, ...).
 [[ -n $NVM_BIN ]] && path=(${path:#$NVM_BIN} $NVM_BIN)
 
-[ -f ~/.secrets ] && source ~/.secrets  # defines GITHUB_PERSONAL_ACCESS_TOKEN (untracked)
+[ -f ~/.secrets ] && source ~/.secrets  # other secrets (untracked)
+# No GitHub token is exported here: `gh` keeps it in the keyring (`gh auth login`).
 
 # System update (picks the right script for this OS)
 alias upd="~/dotfiles/update.sh"
