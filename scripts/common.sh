@@ -218,6 +218,43 @@ update_dev_tools() {
   fi
 }
 
+# Point Claude Code and OpenCode at the local GitHub MCP server. The token is read from `gh` when the
+# server starts, so it is never written to a config file or exported by the shell.
+GITHUB_MCP_CMD='t="$(gh auth token)" || exit 1; GITHUB_PERSONAL_ACCESS_TOKEN="$t" exec github-mcp-server stdio'
+register_github_mcp() {
+  if have claude && ! claude mcp get github >/dev/null 2>&1; then
+    log "Registering the GitHub MCP server in Claude Code"
+    run claude mcp add --scope user github -- sh -c "$GITHUB_MCP_CMD" || warn "could not register it in Claude Code"
+  fi
+  have opencode || return 0
+  local oc="$HOME/.config/opencode/opencode.jsonc"
+  if [ "$DRY_RUN" = 1 ]; then echo "+ register the GitHub MCP server in $oc"; return 0; fi
+  # Text edit, not a JSON rewrite, so comments survive. Replaces the old remote entry, which
+  # needed an exported token; any other existing "github" entry is left alone.
+  python3 -I - "$oc" "$GITHUB_MCP_CMD" <<'PY' || warn "could not edit $oc; add a local mcp server running: github-mcp-server stdio"
+import json, os, re, sys
+path, cmd = sys.argv[1:]
+entry = '"github": ' + json.dumps({"type": "local", "command": ["sh", "-c", cmd], "enabled": True})
+s = open(path).read() if os.path.exists(path) else '{\n  "$schema": "https://opencode.ai/config.json"\n}\n'
+old = re.search(r'"github"\s*:\s*(?=\{)', s)
+if old:
+    # Parse the object to find its end: its strings contain braces too. Fails loudly on comments inside it.
+    value, end = json.JSONDecoder().raw_decode(s, old.end())
+    if "{env:GITHUB_PERSONAL_ACCESS_TOKEN}" not in json.dumps(value):
+        sys.exit(0)
+    new = s[:old.start()] + entry + s[end:]
+elif re.search(r'"mcp"\s*:\s*\{', s):
+    new = re.sub(r'("mcp"\s*:\s*\{)(\s*\})?', lambda m: m[1] + "\n    " + entry + ("\n  }" if m[2] else ","), s, count=1)
+else:
+    block = '"mcp": {\n    ' + entry + '\n  }'
+    head = s.rstrip()[:-1].rstrip()
+    new = head + ("" if head.endswith(("{", ",")) else ",") + "\n  " + block + "\n}\n"
+os.makedirs(os.path.dirname(path), exist_ok=True)
+open(path, "w").write(new)
+print("opencode: registered the GitHub MCP server")
+PY
+}
+
 # ---- Symlinking (install.sh and install-<thing>.sh) ----
 # Honour DRY_RUN through `run`. Everything is relative to $DOTFILES_DIR and $HOME.
 

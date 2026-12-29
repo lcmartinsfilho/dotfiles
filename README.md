@@ -59,12 +59,8 @@ those servers `mason = false`). `update.sh` syncs plugins and mason packages via
 Secrets live in untracked `~/.secrets` (sourced by `.zshrc`).
 
 GitHub tokens are not among them: run `gh auth login` once and `gh` keeps the token in the keyring.
-`install-deps.sh` installs `gh` and `github-mcp-server`; register the server per machine so it reads
-the token from `gh` when it starts:
-
-    claude mcp add --scope user github -- sh -c 't="$(gh auth token)" || exit 1; GITHUB_PERSONAL_ACCESS_TOKEN="$t" exec github-mcp-server stdio'
-
-For OpenCode, add a `local` MCP server with the same `sh -c` command to `~/.config/opencode/opencode.jsonc`.
+`install-deps.sh` installs `gh` and `github-mcp-server` and registers the server in Claude Code and
+OpenCode (whichever is installed). The server reads the token from `gh` when it starts.
 
 kitty (font ligatures) mirrors the Alacritty settings in `.config/kitty/`; switch themes by editing the
 `include` line in `kitty.conf`. Under Niri, `Mod+Return` opens kitty (Alacritty if kitty is missing) and
