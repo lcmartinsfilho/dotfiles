@@ -14,11 +14,13 @@ pkg_try() { local p; for p in "$@"; do run $SUDO pkg install -y "$p" || MISSING+
 # neovim >= 0.11.2 (LazyVim); tree-sitter-cli: nvim-treesitter; eza/fzf/zoxide: .zshrc; ripgrep/fd-find: snacks picker (LazyVim);
 # lazygit: LazyVim <leader>gg; hs-pandoc: pandoc.nvim; gitleaks: pre-commit hook; node/npm: mason npm tools;
 # python3: mason pypi/venv; openjdk21: ltex-ls-plus; wl-clipboard/xclip: clipboard=unnamedplus;
+# gh + go: GitHub CLI, and building github-mcp-server (no package or release binary for FreeBSD);
 # lua-language-server, stylua, ruff, llvm19 (clangd/clang-format), rust-analyzer: LSPs/formatters mason can't fetch here.
 os_install_base() {
   log "Installing packages"
   run $SUDO pkg install -y bash git curl wget unzip gmake zsh tmux neovim tree-sitter-cli eza fzf zoxide ripgrep fd-find lazygit \
     hs-pandoc gitleaks node npm python3 openjdk21 wl-clipboard xclip \
+    gh go \
     lua-language-server stylua ruff py312-debugpy llvm19 rustup-init
 }
 
@@ -35,6 +37,13 @@ os_install_tools() {
     log "Installing ltex-ls-plus $LTEX_VERSION"
     run bash -c "curl -fsSL https://github.com/ltex-plus/ltex-ls-plus/releases/download/$LTEX_VERSION/ltex-ls-plus-$LTEX_VERSION.tar.gz | tar -xz -C '$HOME/.local/opt'"
     run ln -sfn "$HOME/.local/opt/ltex-ls-plus-$LTEX_VERSION/bin/ltex-ls-plus" "$BIN/ltex-ls-plus"
+  fi
+
+  # GOTOOLCHAIN=auto lets go fetch a newer toolchain if the packaged one is behind go.mod.
+  if ! have github-mcp-server; then
+    log "Building github-mcp-server $GITHUB_MCP_VERSION"
+    run env GOBIN="$BIN" GOTOOLCHAIN=auto go install "github.com/github/github-mcp-server/cmd/github-mcp-server@v$GITHUB_MCP_VERSION" \
+      || MISSING+=(github-mcp-server)
   fi
   return 0
 }

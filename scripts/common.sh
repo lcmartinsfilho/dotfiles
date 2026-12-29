@@ -6,6 +6,7 @@ GUI=${GUI:-0}
 INSTALL_CLAUDE=${INSTALL_CLAUDE:-ask}   # ask | yes | no (install-deps.sh --claude / --no-claude)
 BIN="$HOME/.local/bin"
 NVM_VERSION=v0.40.3
+GITHUB_MCP_VERSION=2.4.2   # local GitHub MCP server (Linux tarball, FreeBSD go build)
 MISSING=()
 SUDO=""
 

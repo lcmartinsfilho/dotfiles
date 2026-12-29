@@ -56,9 +56,15 @@ LSPs, formatters and debug adapters are installed by mason on the first nvim lau
 (everywhere except FreeBSD, where the script installs them from pkg/npm and `user.lua` marks
 those servers `mason = false`). `update.sh` syncs plugins and mason packages via `scripts/nvim-sync.lua`.
 
-Secrets live in untracked `~/.secrets` (sourced by `.zshrc`), e.g.:
+Secrets live in untracked `~/.secrets` (sourced by `.zshrc`).
 
-    export GITHUB_PERSONAL_ACCESS_TOKEN=...
+GitHub tokens are not among them: run `gh auth login` once and `gh` keeps the token in the keyring.
+`install-deps.sh` installs `gh` and `github-mcp-server`; register the server per machine so it reads
+the token from `gh` when it starts:
+
+    claude mcp add --scope user github -- sh -c 't="$(gh auth token)" || exit 1; GITHUB_PERSONAL_ACCESS_TOKEN="$t" exec github-mcp-server stdio'
+
+For OpenCode, add a `local` MCP server with the same `sh -c` command to `~/.config/opencode/opencode.jsonc`.
 
 kitty (font ligatures) mirrors the Alacritty settings in `.config/kitty/`; switch themes by editing the
 `include` line in `kitty.conf`. Under Niri, `Mod+Return` opens kitty (Alacritty if kitty is missing) and

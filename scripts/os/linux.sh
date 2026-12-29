@@ -4,6 +4,7 @@
 NVIM_MIN=0.11.2        # LazyVim requirement (also vim.lsp.config / vim.uv)
 FZF_MIN=0.48           # `fzf --zsh`
 GITLEAKS_VERSION=8.30.1
+GH_VERSION=2.108.0     # used only when the distro has no `gh` with `gh auth token`
 
 os_setup() { setup_sudo; }
 
@@ -12,8 +13,8 @@ pm_try() { local p; for p in "$@"; do pm_install "$p" || MISSING+=("$p"); done; 
 
 os_install_prepare() {
   case $(uname -m) in
-    x86_64)        NVIM_ASSET=nvim-linux-x86_64; GL_ARCH=x64;   LG_ARCH=x86_64 ;;
-    aarch64|arm64) NVIM_ASSET=nvim-linux-arm64;  GL_ARCH=arm64; LG_ARCH=arm64 ;;
+    x86_64)        NVIM_ASSET=nvim-linux-x86_64; GL_ARCH=x64;   LG_ARCH=x86_64; GH_ARCH=amd64 ;;
+    aarch64|arm64) NVIM_ASSET=nvim-linux-arm64;  GL_ARCH=arm64; LG_ARCH=arm64; GH_ARCH=arm64 ;;
     *) die "Unsupported architecture: $(uname -m)" ;;
   esac
 }
@@ -67,6 +68,20 @@ os_install_tools() {
   if ! have gitleaks; then
     log "Installing gitleaks $GITLEAKS_VERSION"
     run bash -c "curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/gitleaks_${GITLEAKS_VERSION}_linux_$GL_ARCH.tar.gz | tar -xz -C '$BIN' gitleaks"
+  fi
+
+  # gh: holds the GitHub token in the keyring and hands it to the MCP server. Distro package if
+  # it is new enough (Ubuntu 22.04's has no `gh auth token`), else the upstream release tarball.
+  have gh || pm_install gh || true
+  if ! gh auth token --help >/dev/null 2>&1; then
+    log "Installing gh $GH_VERSION"
+    run bash -c "curl -fsSL https://github.com/cli/cli/releases/download/v$GH_VERSION/gh_${GH_VERSION}_linux_$GH_ARCH.tar.gz | tar -xz -C '$BIN' --strip-components=2 gh_${GH_VERSION}_linux_$GH_ARCH/bin/gh"
+  fi
+
+  # github-mcp-server (GitHub tools for Claude Code and OpenCode): upstream release tarball.
+  if ! have github-mcp-server; then
+    log "Installing github-mcp-server $GITHUB_MCP_VERSION"
+    run bash -c "curl -fsSL https://github.com/github/github-mcp-server/releases/download/v$GITHUB_MCP_VERSION/github-mcp-server_Linux_$LG_ARCH.tar.gz | tar -xz -C '$BIN' github-mcp-server"
   fi
 }
 
